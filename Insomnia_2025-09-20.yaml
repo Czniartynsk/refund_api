@@ -1,0 +1,297 @@
+type: collection.insomnia.rest/5.0
+name: Refound
+meta:
+  id: wrk_2562ed3f3d994306b814b7d1500f4c14
+  created: 1758340880562
+  modified: 1758340880562
+  description: ""
+collection:
+  - name: Users
+    meta:
+      id: fld_1e19dc4203464784b2eea97855ebd8b1
+      created: 1758346335902
+      modified: 1758346360434
+      sortKey: -1758346335902
+      description: ""
+    children:
+      - url: "{{ _.BASE_URL }}/{{ _.RESOURCE }}"
+        name: Create
+        meta:
+          id: req_36bd14fc43e74f0cb51a91ad29735eab
+          created: 1758341057343
+          modified: 1758408470016
+          isPrivate: false
+          description: ""
+          sortKey: -1758346369893
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"name": "Geovani Sousa",
+            	"email": "bruno@email.com",
+            	"password": "123456"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/11.2.0
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+    environment:
+      RESOURCE: users
+    environmentPropertyOrder:
+      "&":
+        - RESOURCE
+  - name: Sessions
+    meta:
+      id: fld_01fe2ebfc8b947ae99028c89d93f5635
+      created: 1758349501568
+      modified: 1758349604895
+      sortKey: -1758349501568
+      description: ""
+    children:
+      - url: "{{ _.BASE_URL }}/{{ _.RESOURCE }}"
+        name: Create
+        meta:
+          id: req_2af7596e568f4337ad67ccb41ffe3260
+          created: 1758349562558
+          modified: 1758408482178
+          isPrivate: false
+          description: ""
+          sortKey: -1758349562558
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"email": "geovani@email.com",
+            	"password": "123456"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/11.2.0
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+    environment:
+      RESOURCE: sessions
+    environmentPropertyOrder:
+      "&":
+        - RESOURCE
+  - name: Refunds
+    meta:
+      id: fld_b9cb8456ca574183a52f073117be30d1
+      created: 1758350652662
+      modified: 1758350676076
+      sortKey: -1758350652662
+      description: ""
+    children:
+      - url: "{{ _.BASE_URL }}/{{ _.RESOURCE }}"
+        name: Create
+        meta:
+          id: req_5dfbec191b4b4097a93a68d44284b3ea
+          created: 1758350678319
+          modified: 1758372991441
+          isPrivate: false
+          description: ""
+          sortKey: -1758350678319
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"name": "Uber conferência",
+            	"category": "transport",
+            	"amount": 49.5,
+            	"filename": "comprovane-hbvhgvsdf.fdsf.fdsf-fdsf.png"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/11.2.0
+        authentication:
+          type: bearer
+          token: "{% response 'body', 'req_2af7596e568f4337ad67ccb41ffe3260',
+            'b64::JC50b2tlbg==::46b', 'always', 60 %}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.BASE_URL }}/{{ _.RESOURCE }}"
+        name: List
+        meta:
+          id: req_e94ee2e663f94435ada430866afe96c7
+          created: 1758352496494
+          modified: 1758394047214
+          isPrivate: false
+          description: ""
+          sortKey: -1758350120438.5
+        method: GET
+        parameters:
+          - id: pair_3e4bf73eadec4037baa6804f522d512e
+            name: name
+            value: Bruno
+            description: ""
+            disabled: true
+          - id: pair_35821531c1184e79a02b88c226bf3c1a
+            name: perPage
+            value: "10"
+            description: ""
+            disabled: false
+          - id: pair_9dcbcb43a139499ca502dab65dc3f4fe
+            name: page
+            value: "1"
+            description: ""
+            disabled: false
+        headers:
+          - name: User-Agent
+            value: insomnia/11.2.0
+        authentication:
+          type: bearer
+          token: "{% response 'body', 'req_2af7596e568f4337ad67ccb41ffe3260',
+            'b64::JC50b2tlbg==::46b', 'always', 60 %}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.BASE_URL }}/{{ _.RESOURCE }}/34586e76-792e-47e7-8cf9-96a07dbcefde"
+        name: Show
+        meta:
+          id: req_fcc149980ea8407dbdf1be3fbf966921
+          created: 1758406482798
+          modified: 1758406541689
+          isPrivate: false
+          description: ""
+          sortKey: -1758406482798
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/11.2.0
+        authentication:
+          type: bearer
+          token: "{% response 'body', 'req_2af7596e568f4337ad67ccb41ffe3260',
+            'b64::JC50b2tlbg==::46b', 'always', 60 %}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+    environment:
+      RESOURCE: refunds
+    environmentPropertyOrder:
+      "&":
+        - RESOURCE
+  - name: Uploads
+    meta:
+      id: fld_2c95be89c67d4b0dabe993e4d1db6714
+      created: 1758408386601
+      modified: 1758408403209
+      sortKey: -1758408386601
+      description: ""
+    children:
+      - url: "{{ _.BASE_URL }}/{{ _.RESOURCE }}"
+        name: Create
+        meta:
+          id: req_9c96006dfba24c53bfaf241bb1fbc84c
+          created: 1758408403937
+          modified: 1758414318866
+          isPrivate: false
+          description: ""
+          sortKey: -1758408403937
+        method: POST
+        body:
+          mimeType: multipart/form-data
+          params:
+            - id: pair_7c4b9b096ec142fb8fd7163504f536a7
+              name: file
+              value: ""
+              description: ""
+              disabled: false
+              type: file
+              fileName: C:\Users\Czniartynsk\Downloads\dist.tar.gz
+        headers:
+          - name: Content-Type
+            value: multipart/form-data
+          - name: User-Agent
+            value: insomnia/11.2.0
+        authentication:
+          type: bearer
+          token: "{% response 'body', 'req_2af7596e568f4337ad67ccb41ffe3260',
+            'b64::JC50b2tlbg==::46b', 'always', 60 %}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.BASE_URL }}/{{ _.RESOURCE }}/9759c7f2b5f82addd51d-WhatsApp Image
+          2025-09-15 at 11.18.18.jpeg"
+        name: Show
+        meta:
+          id: req_e35adcb3d63945439e339fd561b44ea1
+          created: 1758414897460
+          modified: 1758414941319
+          isPrivate: false
+          description: ""
+          sortKey: -1758414897460
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/11.2.0
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+    environment:
+      RESOURCE: uploads
+    environmentPropertyOrder:
+      "&":
+        - RESOURCE
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_94d78cf155143e3a1f864d6899e127ef981d33c5
+    created: 1758340880565
+    modified: 1758340880565
+environments:
+  name: Base Environment
+  meta:
+    id: env_94d78cf155143e3a1f864d6899e127ef981d33c5
+    created: 1758340880564
+    modified: 1758340977288
+    isPrivate: false
+  data:
+    BASE_URL: http://localhost:3333
